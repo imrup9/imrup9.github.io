@@ -58,13 +58,13 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1.15;
 
 const scene = new THREE.Scene();
-const bgColorLight = new THREE.Color(PALETTE.ivory);
-const bgColorDark = new THREE.Color(PALETTE.charcoal);
+const bgColorLight = new THREE.Color(0x101816);
+const bgColorDark = new THREE.Color(0x0b1110);
 scene.background = bgColorLight.clone();
-scene.fog = new THREE.Fog(PALETTE.ivory, 14, 34);
+scene.fog = new THREE.Fog(0x101816, 13, 34);
 
 const camera = new THREE.PerspectiveCamera(
   42,
@@ -74,11 +74,11 @@ const camera = new THREE.PerspectiveCamera(
 );
 camera.position.set(5.2, 4.1, 8.6);
 
-// Three-Point Architectural Lighting
-const hemiLight = new THREE.HemisphereLight(0xfffaf0, 0x315c4c, 0.85);
+// Three-Point Dark Studio Architectural Lighting
+const hemiLight = new THREE.HemisphereLight(0xf4f1ea, 0x172321, 0.72);
 scene.add(hemiLight);
 
-const keyLight = new THREE.DirectionalLight(0xfff8ec, 2.0);
+const keyLight = new THREE.DirectionalLight(0xfff4df, 2.45);
 keyLight.position.set(7, 11, 7);
 keyLight.castShadow = true;
 keyLight.shadow.mapSize.width = 2048;
@@ -93,12 +93,12 @@ keyLight.shadow.camera.bottom = -d;
 keyLight.shadow.bias = -0.0005;
 scene.add(keyLight);
 
-const rimLight = new THREE.DirectionalLight(0xb58b56, 0.75);
-rimLight.position.set(-8, 4, -6);
+const rimLight = new THREE.DirectionalLight(0xc9a16b, 1.35);
+rimLight.position.set(-8, 5, -6);
 scene.add(rimLight);
 
-const fillLight = new THREE.PointLight(0x4b806b, 1.4, 24);
-fillLight.position.set(-4, 3, 5);
+const fillLight = new THREE.PointLight(0x4b806b, 2.6, 28);
+fillLight.position.set(-4, 2.5, 5.5);
 scene.add(fillLight);
 
 // Materials
@@ -420,37 +420,47 @@ function computeScroll() {
   const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   targetScroll = Math.min(1, Math.max(0, window.scrollY / max));
   if (progressBar) {
-    progressBar.style.width = `${targetScroll * 100}%`;
+    progressBar.style.transform = `scaleX(${targetScroll})`;
   }
   header?.classList.toggle("scrolled", window.scrollY > 40);
-
-  // Dark header detection when overlapping dark bands
-  const contribEl = document.getElementById("contributions");
-  const footerEl = document.getElementById("connect");
-  let overDark = false;
-  if (contribEl) {
-    const r = contribEl.getBoundingClientRect();
-    if (r.top <= 72 && r.bottom >= 72) overDark = true;
-  }
-  if (footerEl) {
-    const r = footerEl.getBoundingClientRect();
-    if (r.top <= 72 && r.bottom >= 72) overDark = true;
-  }
-  header?.classList.toggle("on-dark", overDark);
 }
 window.addEventListener("scroll", computeScroll, { passive: true });
 computeScroll();
 
-// Interactive CSS 3D Tilt Cards
+// Smooth Scroll-Reveal Entrances (compositor-only opacity + transform)
+const revealTargets = document.querySelectorAll(
+  ".hero-copy, .section-heading, .card, .pillar-card, .project-card, .contrib-header, .contrib-stage, .footer-inner"
+);
+revealTargets.forEach((el) => el.classList.add("reveal"));
+if ("IntersectionObserver" in window && !reducedMotionQuery.matches) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+  );
+  revealTargets.forEach((el) => observer.observe(el));
+} else {
+  revealTargets.forEach((el) => el.classList.add("is-visible"));
+}
+
+// Buttery-Smooth Damped CSS 3D Tilt Cards
 document.querySelectorAll(".tilt-card").forEach((card) => {
   card.addEventListener("pointermove", (e) => {
     if (isPaused) return;
     const rect = card.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `perspective(900px) rotateY(${px * 6}deg) rotateX(${-py * 6}deg) translateZ(6px)`;
+    card.style.transition = "border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1)";
+    card.style.transform = `perspective(950px) rotateY(${px * 5.5}deg) rotateX(${-py * 5.5}deg) translate3d(0, -3px, 6px)`;
   });
   card.addEventListener("pointerleave", () => {
+    card.style.transition = "transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1)";
     card.style.transform = "";
   });
 });
@@ -463,9 +473,12 @@ window.addEventListener("resize", () => {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 });
 
-// Smooth helpers
+// Frame-rate-independent damping helpers
 const lerp = (a, b, t) => a + (b - a) * t;
+const damp = (a, b, lambda, dt) => THREE.MathUtils.damp(a, b, lambda, dt);
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+const smoothPointer = { x: 0, y: 0 };
 
 function getBandWeight(elId) {
   const el = document.getElementById(elId);
@@ -477,7 +490,7 @@ function getBandWeight(elId) {
 }
 
 // ======================================================
-// MAIN ANIMATION LOOP
+// MAIN ANIMATION LOOP (FRAME-RATE INDEPENDENT)
 // ======================================================
 const clock = new THREE.Clock();
 let t = 0;
@@ -489,51 +502,61 @@ function animate() {
     t += dt;
   }
 
-  scrollProgress = lerp(scrollProgress, targetScroll, 0.08);
-  contribOrbitY = lerp(contribOrbitY, targetContribOrbitY, 0.1);
+  // Silky damped input & scroll tracking
+  smoothPointer.x = damp(smoothPointer.x, pointer.x, 4.5, dt);
+  smoothPointer.y = damp(smoothPointer.y, pointer.y, 4.5, dt);
+  scrollProgress = damp(scrollProgress, targetScroll, 4.2, dt);
+  contribOrbitY = damp(contribOrbitY, targetContribOrbitY, 5.5, dt);
 
-  // Determine dark contribution band blend (0 = warm ivory, 1 = deep forest charcoal)
+  // Subtle dark background deepening inside 3D contribution skyline band
   const contribWeight = getBandWeight("contributions");
   const targetBg = bgColorLight.clone().lerp(bgColorDark, contribWeight);
-  scene.background.lerp(targetBg, 0.09);
+  const colorFactor = 1 - Math.exp(-4.5 * dt);
+  scene.background.lerp(targetBg, colorFactor);
   scene.fog.color.copy(scene.background);
 
-  // Position & sculpturally rotate the 3D Torus-Knot Ribbon on scroll
-  sculptureGroup.position.y =
+  // Sculptural 3D Torus-Knot Ribbon motion (buttery damped)
+  const targetSculptY =
     lerp(0.15, 11.5, clamp((contribWeight - 0.1) * 1.4, 0, 1)) +
-    (isPaused ? 0 : Math.sin(t * 0.75) * 0.14);
-  sculptureGroup.position.x = lerp(2.35, -2.55, clamp(scrollProgress * 2.1, 0, 1));
-  sculptureGroup.rotation.y =
-    scrollProgress * Math.PI * 1.4 + pointer.x * 0.28 + (isPaused ? 0 : t * 0.14);
-  sculptureGroup.rotation.x =
-    pointer.y * 0.14 + Math.sin(scrollProgress * Math.PI) * 0.25 + (isPaused ? 0 : Math.sin(t * 0.45) * 0.06);
+    (isPaused ? 0 : Math.sin(t * 0.72) * 0.16);
+  const targetSculptX = lerp(2.35, -2.55, clamp(scrollProgress * 2.1, 0, 1));
+  const targetRotY =
+    scrollProgress * Math.PI * 1.4 + smoothPointer.x * 0.32 + (isPaused ? 0 : t * 0.15);
+  const targetRotX =
+    smoothPointer.y * 0.16 +
+    Math.sin(scrollProgress * Math.PI) * 0.28 +
+    (isPaused ? 0 : Math.sin(t * 0.42) * 0.07);
 
-  // Subtle counter-rotation of the interwoven charcoal strand & gold inner rail
-  layer3.rotation.z = isPaused ? 0 : -t * 0.11;
-  goldRing.rotation.z = isPaused ? 0 : t * 0.05;
+  sculptureGroup.position.y = damp(sculptureGroup.position.y, targetSculptY, 4.8, dt);
+  sculptureGroup.position.x = damp(sculptureGroup.position.x, targetSculptX, 4.5, dt);
+  sculptureGroup.rotation.y = damp(sculptureGroup.rotation.y, targetRotY, 4.5, dt);
+  sculptureGroup.rotation.x = damp(sculptureGroup.rotation.x, targetRotX, 4.5, dt);
 
-  // Shift key light subtly with pointer so specular gold highlights move physically
-  keyLight.position.x = lerp(keyLight.position.x, 7 + pointer.x * 4.5, 0.06);
-  keyLight.position.y = lerp(keyLight.position.y, 11 + pointer.y * 3, 0.06);
+  // Counter-rotating interwoven charcoal strand & inner gold rail
+  layer3.rotation.z = isPaused ? 0 : -t * 0.12;
+  goldRing.rotation.z = isPaused ? 0 : t * 0.06;
 
-  // Move 3D Contribution Skyline smoothly into view inside dark band
+  // Dynamic pointer-tracked key light highlights
+  keyLight.position.x = damp(keyLight.position.x, 7 + smoothPointer.x * 5, 3.8, dt);
+  keyLight.position.y = damp(keyLight.position.y, 11 + smoothPointer.y * 3.5, 3.8, dt);
+
+  // Interactive 3D Contribution Skyline
   const targetContribY = lerp(-12, -0.55, contribWeight);
-  contribGroup.position.y = lerp(contribGroup.position.y, targetContribY, 0.08);
-  contribGroup.rotation.y = contribOrbitY + (isPaused ? 0 : Math.sin(t * 0.22) * 0.06);
+  contribGroup.position.y = damp(contribGroup.position.y, targetContribY, 4.5, dt);
+  contribGroup.rotation.y = contribOrbitY + (isPaused ? 0 : Math.sin(t * 0.2) * 0.05);
 
-  // Grow contribution bars upward organically when band becomes visible
   contribBars.forEach((bar) => {
     const target = contribWeight > 0.15 ? bar.userData.targetH : 0.08;
-    bar.scale.y = lerp(bar.scale.y, target, 0.09);
+    bar.scale.y = damp(bar.scale.y, target, 5.2, dt);
   });
 
   // Smooth Camera Choreography
-  const camX = lerp(5.2, 0, contribWeight * 0.85) + pointer.x * 0.45;
-  const camY = lerp(4.1, 4.9, contribWeight) + pointer.y * 0.35;
+  const camX = lerp(5.2, 0, contribWeight * 0.85) + smoothPointer.x * 0.5;
+  const camY = lerp(4.1, 4.9, contribWeight) + smoothPointer.y * 0.35;
   const camZ = lerp(8.6, 12.2, contribWeight);
-  camera.position.x = lerp(camera.position.x, camX, 0.06);
-  camera.position.y = lerp(camera.position.y, camY, 0.06);
-  camera.position.z = lerp(camera.position.z, camZ, 0.06);
+  camera.position.x = damp(camera.position.x, camX, 3.6, dt);
+  camera.position.y = damp(camera.position.y, camY, 3.6, dt);
+  camera.position.z = damp(camera.position.z, camZ, 3.6, dt);
   camera.lookAt(0, lerp(0.15, 0.4, contribWeight), 0);
 
   // Raycast hover tooltips when viewing the 3D contribution skyline

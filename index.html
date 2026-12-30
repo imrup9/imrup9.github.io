@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rupam Maity — AI &amp; Machine Learning Engineer | Interactive 3D Portfolio</title>
+    <meta
+      name="description"
+      content="Interactive 3D architectural portfolio of Rupam Maity (@imrup9) — AI & Machine Learning Engineer and Software Developer from Kolkata, India."
+    />
+    <meta name="theme-color" content="#F4F1EA" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Fixed Interactive 3D WebGL Canvas -->
+    <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+    <!-- Scroll Progress Hairline -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="progress-bar"></div>
+    </div>
+
+    <!-- Minimal Fixed Top Nav -->
+    <header class="site-header" id="site-header">
+      <a class="brand" href="#hero" aria-label="Rupam Maity home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">RUPAM MAITY</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contributions">3D Graph</a>
+        <a href="#projects">Projects</a>
+        <a href="#connect">Connect</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="motion-toggle" id="motion-toggle">
+          Pause 3D
+        </button>
+        <a class="header-cta" href="https://github.com/imrup9" target="_blank" rel="noreferrer">
+          GitHub ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- Tooltip for 3D Contribution Raycast -->
+    <div id="contrib-tooltip" class="contrib-tooltip" role="status" aria-live="polite" hidden>
+      <span class="tooltip-date" id="tooltip-date"></span>
+      <span class="tooltip-count" id="tooltip-count"></span>
+    </div>
+
+    <main>
+      <!-- SECTION 01 — HERO -->
+      <section id="hero" class="band hero-band" data-scene="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Available to collaborate · Kolkata, India</span>
+            </div>
+            <h1>Rupam Maity</h1>
+            <div class="gold-rule" aria-hidden="true"></div>
+            <p class="hero-role">AI &amp; Machine Learning Engineer · Software Developer</p>
+            <p class="hero-intro">
+              Building intelligent solutions through machine learning, data science, and architectural
+              software engineering. Scroll to move through the 3D scene.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#projects">Explore Projects</a>
+              <a class="btn btn-secondary" href="#contributions">View 3D Activity</a>
+            </div>
+            <div class="hero-links">
+              <a href="https://github.com/imrup9" target="_blank" rel="noreferrer">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/rupam-maity9" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+              <a href="mailto:imrup9@gmail.com">imrup9@gmail.com</a>
+            </div>
+          </div>
+          <div class="hero-stage-spacer" aria-hidden="true">
+            <div class="stage-caption">
+              <span class="mono-label">01 / SCROLL-LINKED 3D SCENE</span>
+              <span class="mono-hint">Move cursor to shift lighting · Scroll to unfold layers</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 02 — ABOUT ME -->
+      <section id="about" class="band about-band" data-scene="about">
+        <div class="container split-layout">
+          <div class="section-heading">
+            <span class="mono-label">02 / About Me</span>
+            <h2>Engineering intelligence with clarity and depth.</h2>
+            <div class="gold-rule" aria-hidden="true"></div>
+            <p class="lead">
+              I'm <strong>Rupam Maity</strong>, an IT student and developer based in
+              <strong>Kolkata, India</strong>, focused on turning raw datasets and exploratory
+              analysis into tuned, reproducible models and usable software.
+            </p>
+          </div>
+          <div class="domain-grid">
+            <article class="card tilt-card">
+              <span class="card-num">01</span>
+              <h3>Artificial Intelligence</h3>
+              <p>Applied AI workflows, streaming LLM assistants, and model-driven tooling.</p>
+            </article>
+            <article class="card tilt-card">
+              <span class="card-num">02</span>
+              <h3>Machine Learning</h3>
+              <p>Supervised and unsupervised ensembles built with leak-free pipelines.</p>
+            </article>
+            <article class="card tilt-card">
+              <span class="card-num">03</span>
+              <h3>Deep Learning</h3>
+              <p>Convolutional Neural Networks (CNNs), KerasTuner optimization, and augmentation.</p>
+            </article>
+            <article class="card tilt-card">
+              <span class="card-num">04</span>
+              <h3>Data Science</h3>
+              <p>EDA, PCA / t-SNE / UMAP manifold learning, and statistical interpretation.</p>
+            </article>
+            <article class="card card-dark tilt-card span-2">
+              <span class="card-num gold">05</span>
+              <div>
+                <h3>Full-Stack Development</h3>
+                <p>Clean Python FastAPI backends and interactive web interfaces for ML systems.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03 — TECHNICAL SKILLS -->
+      <section id="skills" class="band skills-band" data-scene="skills">
+        <div class="container">
+          <div class="section-bar">
+            <span class="mono-label">03 / Technical Skills</span>
+            <span class="mono-hint">Core stack across systems, web, and ML</span>
+          </div>
+          <div class="skills-grid">
+            <article class="pillar-card tilt-card">
+              <div class="pillar-accent emerald" aria-hidden="true"></div>
+              <span class="card-num">STACK 01</span>
+              <h3>Programming</h3>
+              <ul class="chip-list">
+                <li>Python</li>
+                <li>Java</li>
+                <li>C</li>
+                <li>C++</li>
+              </ul>
+            </article>
+            <article class="pillar-card pillar-secondary tilt-card">
+              <div class="pillar-accent gold" aria-hidden="true"></div>
+              <span class="card-num">STACK 02</span>
+              <h3>Web Development</h3>
+              <ul class="chip-list">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+              </ul>
+            </article>
+            <article class="pillar-card pillar-dark tilt-card">
+              <div class="pillar-accent gold" aria-hidden="true"></div>
+              <span class="card-num gold">STACK 03</span>
+              <h3>Machine Learning</h3>
+              <ul class="chip-list dark">
+                <li>Scikit-learn</li>
+                <li>NumPy</li>
+                <li>Pandas</li>
+                <li>Matplotlib</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04 — DARK INTERACTIVE 3D CONTRIBUTION SKYLINE -->
+      <section id="contributions" class="band dark-band" data-scene="contrib">
+        <div class="container contrib-layout">
+          <div class="contrib-header">
+            <div>
+              <span class="mono-label light">04 / Interactive 3D Contribution Topology</span>
+              <h2>A year of commits in real 3D.</h2>
+              <p class="dark-lead">
+                Generated directly from <code>@imrup9</code>'s live GitHub contribution calendar
+                (<strong id="total-contrib-count">154</strong> contributions across 53 weeks).
+                Drag horizontally over the skyline to inspect any angle, or hover any column for
+                exact commit data.
+              </p>
+            </div>
+            <div class="contrib-controls">
+              <div class="legend" aria-label="Contribution intensity legend">
+                <span>Less</span>
+                <i class="swatch s0"></i>
+                <i class="swatch s1"></i>
+                <i class="swatch s2"></i>
+                <i class="swatch s3"></i>
+                <i class="swatch s4"></i>
+                <span>More</span>
+              </div>
+              <button type="button" class="btn btn-dark-outline" id="reset-orbit">
+                Reset Angle
+              </button>
+            </div>
+          </div>
+          <!-- Open transparent window letting the interactive 3D WebGL skyline shine through -->
+          <div class="contrib-stage" id="contrib-stage" tabindex="0" aria-label="Interactive 3D GitHub contribution skyline. Drag to rotate.">
+            <span class="stage-drag-hint">↔ Drag to orbit 3D skyline · Hover bars for counts</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05 — FEATURED PROJECTS -->
+      <section id="projects" class="band projects-band" data-scene="projects">
+        <div class="container">
+          <div class="section-bar">
+            <span class="mono-label">05 / Featured Projects</span>
+            <span class="mono-hint">Verified public repositories from github.com/imrup9</span>
+          </div>
+          <div class="projects-grid">
+            <article class="project-card tilt-card">
+              <div class="project-top">
+                <span class="project-tag">Manifold Learning</span>
+                <span class="project-lang">Jupyter · Python</span>
+              </div>
+              <h3>Dimensionality Reduction</h3>
+              <p>
+                Linear (PCA) and non-linear (t-SNE / UMAP) manifold decomposition uncovering latent
+                student aptitude archetypes with an interactive dashboard.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/imrup9/Dimensionality-Reduction" target="_blank" rel="noreferrer">Repository ↗</a>
+                <a class="live-link" href="https://dimensionality-reduction-jbrr9.streamlit.app/" target="_blank" rel="noreferrer">Live Demo ↗</a>
+              </div>
+            </article>
+
+            <article class="project-card tilt-card">
+              <div class="project-top">
+                <span class="project-tag">Deep Learning</span>
+                <span class="project-lang">TensorFlow · Keras</span>
+              </div>
+              <h3>CNN-Based Image Classification</h3>
+              <p>
+                End-to-end CIFAR-10 deep learning pipeline featuring hyperparameter tuning with
+                KerasTuner and systematic data augmentation.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/imrup9/CNN-Based-Image-classification" target="_blank" rel="noreferrer">Repository ↗</a>
+              </div>
+            </article>
+
+            <article class="project-card tilt-card">
+              <div class="project-top">
+                <span class="project-tag">Classification</span>
+                <span class="project-lang">Jupyter · Python</span>
+              </div>
+              <h3>Customer Churn Analysis</h3>
+              <p>
+                Leak-free binary classification pipeline analyzing telecom churn with Logistic
+                Regression odds ratios, threshold tuning, and tree-based benchmarks.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/imrup9/customer-churn-analysis-logistic-regression" target="_blank" rel="noreferrer">Repository ↗</a>
+              </div>
+            </article>
+
+            <article class="project-card tilt-card">
+              <div class="project-top">
+                <span class="project-tag">Ensemble Regression</span>
+                <span class="project-lang">XGBoost · Sklearn</span>
+              </div>
+              <h3>House Price Prediction</h3>
+              <p>
+                Supervised Voting Regressor ensemble combining Random Forest, Gradient Boosting,
+                and XGBoost for residential property valuation.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/imrup9/house-price-prediction-voting-regressor" target="_blank" rel="noreferrer">Repository ↗</a>
+              </div>
+            </article>
+
+            <article class="project-card tilt-card">
+              <div class="project-top">
+                <span class="project-tag">Stacking Ensemble</span>
+                <span class="project-lang">Jupyter · Python</span>
+              </div>
+              <h3>Used Car Price Prediction</h3>
+              <p>
+                Advanced Stacking Regressor ensemble trained on 15,411 vehicle records combining
+                Random Forest, Gradient Boosting, and XGBoost base learners.
+              </p>
+              <div class="project-links">
+                <a href="https://github.com/imrup9/Used-Car-Price-Prediction-using-Stacking-regressor" target="_blank" rel="noreferrer">Repository ↗</a>
+              </div>
+            </article>
+
+            <article class="project-card project-card-featured tilt-card">
+              <div class="project-top">
+                <span class="project-tag gold-tag">Full-Stack AI</span>
+                <span class="project-lang light-lang">FastAPI · JS</span>
+              </div>
+              <h3>Pulse AI Assistant</h3>
+              <p>
+                Full-stack AI assistant built with Python FastAPI and the official
+                <code>google-genai</code> SDK featuring SSE streaming, multimodal image input, and
+                voice dictation.
+              </p>
+              <div class="project-links">
+                <a class="light-link" href="https://github.com/imrup9/pulse-ai" target="_blank" rel="noreferrer">Repository ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06 — CONNECT / FOOTER -->
+      <footer id="connect" class="band footer-band" data-scene="footer">
+        <div class="container footer-inner">
+          <div class="gold-rule centered" aria-hidden="true"></div>
+          <span class="mono-label light">06 / Connect With Me</span>
+          <h2>Let's build something intelligent.</h2>
+          <p class="footer-sub">Kolkata, India · AI/ML &amp; Software Engineering</p>
+          <div class="footer-links">
+            <a class="btn btn-footer-primary" href="https://github.com/imrup9" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a class="btn btn-dark-outline" href="https://www.linkedin.com/in/rupam-maity9" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a class="btn btn-dark-outline" href="mailto:imrup9@gmail.com">Email ↗</a>
+          </div>
+          <p class="footer-meta">© 2026 Rupam Maity (@imrup9) · Built with Three.js WebGL</p>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

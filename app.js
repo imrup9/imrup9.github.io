@@ -138,95 +138,170 @@ function createSlab(width, height, depth, material) {
 }
 
 // ======================================================
-// HERO SCULPTURE — Layered 3D Architectural ML Stack
+// HERO SCULPTURE — Sculpted 3D Torus-Knot Neural Ribbon
 // ======================================================
 const sculptureGroup = new THREE.Group();
-sculptureGroup.position.set(2.4, -0.35, 0);
+sculptureGroup.position.set(2.35, 0.15, 0);
 scene.add(sculptureGroup);
 
-// Shadow-receiving floor plinth
-const floorPlinth = createSlab(6.8, 0.42, 6.8, matStoneMid);
-floorPlinth.position.y = -2.0;
-sculptureGroup.add(floorPlinth);
-
-// Architectural grid lines etched on plinth
-const gridHelper = new THREE.GridHelper(6.4, 12, PALETTE.emerald, PALETTE.border);
-gridHelper.position.y = -1.78;
-gridHelper.material.opacity = 0.45;
-gridHelper.material.transparent = true;
-sculptureGroup.add(gridHelper);
-
-// Rear Anchor Towers
-const towerLeft = createSlab(0.85, 2.8, 0.85, matCharcoal);
-towerLeft.position.set(-2.0, -0.4, -1.8);
-sculptureGroup.add(towerLeft);
-
-const towerRight = createSlab(0.7, 1.9, 0.7, matEmerald);
-towerRight.position.set(2.1, -0.85, -1.7);
-sculptureGroup.add(towerRight);
-
-// Layer 1: Charcoal Foundation Slab
-const layer1 = new THREE.Group();
-const slab1 = createSlab(4.2, 0.38, 4.2, matCharcoal);
-const inlay1 = createSlab(4.28, 0.06, 4.28, matGold);
-inlay1.position.y = 0.14;
-layer1.add(slab1, inlay1);
-layer1.position.y = -0.9;
-sculptureGroup.add(layer1);
-
-// Layer 2: Deep Emerald Core Slab + Rising Computation Pillars
-const layer2 = new THREE.Group();
-const slab2 = createSlab(3.2, 0.44, 3.2, matEmerald);
-layer2.add(slab2);
-const pillarHeights = [0.65, 1.15, 0.85, 0.55, 1.35, 0.92, 0.7, 1.05, 0.8];
-const pillarPositions = [
-  [-0.8, -0.8],
-  [0, -0.8],
-  [0.8, -0.8],
-  [-0.8, 0],
-  [0, 0],
-  [0.8, 0],
-  [-0.8, 0.8],
-  [0, 0.8],
-  [0.8, 0.8],
-];
-pillarPositions.forEach(([x, z], i) => {
-  const h = pillarHeights[i];
-  const m = i === 4 ? matGold : i % 2 === 0 ? matStone : matStoneMid;
-  const p = createSlab(0.32, h, 0.32, m);
-  p.position.set(x, 0.22 + h / 2, z);
-  layer2.add(p);
-});
-layer2.position.y = 0.05;
-sculptureGroup.add(layer2);
-
-// Layer 3: Precision Champagne Gold Crown + Gyroscopic Ring
-const layer3 = new THREE.Group();
-const crownCore = createSlab(1.25, 0.72, 1.25, matGold);
-const crownCap = createSlab(0.68, 0.16, 0.68, matStone);
-crownCap.position.y = 0.42;
-const goldRing = new THREE.Mesh(
-  new THREE.TorusGeometry(1.55, 0.045, 20, 90),
-  matGold
-);
-goldRing.rotation.x = Math.PI / 2.25;
-goldRing.castShadow = true;
-layer3.add(crownCore, crownCap, goldRing);
-layer3.position.y = 1.85;
-sculptureGroup.add(layer3);
-
-// Subtle Floating Architectural Nodes
-const nodeMeshes = [];
-const nodeGeo = new THREE.OctahedronGeometry(0.11, 0);
-for (let i = 0; i < 8; i++) {
-  const angle = (i / 8) * Math.PI * 2;
-  const mat = i % 2 === 0 ? matGold : matEmerald;
-  const node = new THREE.Mesh(nodeGeo, mat);
-  node.position.set(Math.cos(angle) * 2.65, 0.5 + (i % 3) * 0.65, Math.sin(angle) * 2.65);
-  node.castShadow = true;
-  sculptureGroup.add(node);
-  nodeMeshes.push({ mesh: node, angle, baseY: node.position.y });
+// Parametric Torus-Knot Curve helper
+class TorusKnotCurve extends THREE.Curve {
+  constructor(p = 2, q = 3, majorR = 1.65, minorR = 0.62, zScale = 0.95) {
+    super();
+    this.p = p;
+    this.q = q;
+    this.majorR = majorR;
+    this.minorR = minorR;
+    this.zScale = zScale;
+  }
+  getPoint(t, target = new THREE.Vector3()) {
+    const phi = t * Math.PI * 2;
+    const r = this.majorR + this.minorR * Math.cos(this.q * phi);
+    const x = r * Math.cos(this.p * phi);
+    const y = r * Math.sin(this.p * phi);
+    const z = this.minorR * Math.sin(this.q * phi) * this.zScale;
+    return target.set(x, y, z);
+  }
 }
+
+const mainCurve = new TorusKnotCurve(2, 3, 1.55, 0.62, 1.05);
+const segments = 240;
+const ribbonWidth = 0.44;
+const railOffset = ribbonWidth * 0.5;
+const innerRailScale = 0.78;
+
+const ribbonPositions = [];
+const ribbonIndices = [];
+const edgeAPoints = [];
+const edgeBPoints = [];
+const innerRailPoints = [];
+const ribCenters = [];
+
+const center = new THREE.Vector3();
+const tangent = new THREE.Vector3();
+const normal = new THREE.Vector3();
+const binormal = new THREE.Vector3();
+const worldUp = new THREE.Vector3(0, 0, 1);
+
+for (let i = 0; i <= segments; i++) {
+  const u = i / segments;
+  mainCurve.getPoint(u, center);
+  mainCurve.getTangent(u, tangent).normalize();
+
+  // Smooth twisted frame orthogonal to tangent
+  normal.crossVectors(tangent, worldUp);
+  if (normal.lengthSq() < 0.0001) {
+    normal.set(1, 0, 0);
+  }
+  normal.normalize();
+  const twist = u * Math.PI * 4;
+  binormal.crossVectors(tangent, normal).normalize();
+  const twisted = normal
+    .clone()
+    .multiplyScalar(Math.cos(twist))
+    .add(binormal.clone().multiplyScalar(Math.sin(twist)))
+    .normalize();
+  const outVec = new THREE.Vector3().crossVectors(tangent, twisted).normalize();
+
+  const pA = center.clone().addScaledVector(twisted, railOffset);
+  const pB = center.clone().addScaledVector(twisted, -railOffset);
+  const pIn = center.clone().multiplyScalar(innerRailScale).addScaledVector(outVec, 0.22);
+
+  ribbonPositions.push(pA.x, pA.y, pA.z, pB.x, pB.y, pB.z);
+  edgeAPoints.push(pA);
+  edgeBPoints.push(pB);
+  innerRailPoints.push(pIn);
+
+  if (i < segments && i % 4 === 0) {
+    ribCenters.push([pA.clone(), pIn.clone()]);
+    ribCenters.push([pB.clone(), pIn.clone()]);
+  }
+
+  if (i < segments) {
+    const a = i * 2;
+    const b = a + 1;
+    const c = a + 2;
+    const d = a + 3;
+    ribbonIndices.push(a, b, c, b, d, c);
+  }
+}
+
+// 1. Matte Deep Emerald Ceramic Ribbon
+const matEmeraldCeramic = new THREE.MeshStandardMaterial({
+  color: PALETTE.emerald,
+  roughness: 0.48,
+  metalness: 0.14,
+  side: THREE.DoubleSide,
+});
+const ribbonGeo = new THREE.BufferGeometry();
+ribbonGeo.setAttribute("position", new THREE.Float32BufferAttribute(ribbonPositions, 3));
+ribbonGeo.setIndex(ribbonIndices);
+ribbonGeo.computeVertexNormals();
+const ribbonMesh = new THREE.Mesh(ribbonGeo, matEmeraldCeramic);
+ribbonMesh.castShadow = true;
+ribbonMesh.receiveShadow = true;
+sculptureGroup.add(ribbonMesh);
+
+// 2. Dual Brushed Champagne-Gold Bevel Rails
+const matBrushedGold = new THREE.MeshStandardMaterial({
+  color: PALETTE.gold,
+  roughness: 0.22,
+  metalness: 0.86,
+});
+const railACurve = new THREE.CatmullRomCurve3(edgeAPoints.slice(0, -1), true);
+const railBCurve = new THREE.CatmullRomCurve3(edgeBPoints.slice(0, -1), true);
+const innerCurve = new THREE.CatmullRomCurve3(innerRailPoints.slice(0, -1), true);
+
+const railAMesh = new THREE.Mesh(new THREE.TubeGeometry(railACurve, 240, 0.048, 12, true), matBrushedGold);
+const railBMesh = new THREE.Mesh(new THREE.TubeGeometry(railBCurve, 240, 0.048, 12, true), matBrushedGold);
+const innerRailMesh = new THREE.Mesh(new THREE.TubeGeometry(innerCurve, 200, 0.032, 10, true), matBrushedGold);
+railAMesh.castShadow = true;
+railBMesh.castShadow = true;
+innerRailMesh.castShadow = true;
+sculptureGroup.add(railAMesh, railBMesh, innerRailMesh);
+
+// 3. Radial Champagne-Gold Structural Ribs (sculptural lattice)
+const ribGeo = new THREE.CylinderGeometry(0.018, 0.018, 1, 6);
+const ribGroup = new THREE.Group();
+const upAxis = new THREE.Vector3(0, 1, 0);
+ribCenters.forEach(([start, end]) => {
+  const dir = new THREE.Vector3().subVectors(end, start);
+  const len = dir.length();
+  if (len < 0.05) return;
+  const rib = new THREE.Mesh(ribGeo, matBrushedGold);
+  rib.scale.set(1, len, 1);
+  rib.position.copy(start).addScaledVector(dir, 0.5);
+  rib.quaternion.setFromUnitVectors(upAxis, dir.normalize());
+  rib.castShadow = true;
+  ribGroup.add(rib);
+});
+sculptureGroup.add(ribGroup);
+
+// 4. Interwoven Deep Forest Charcoal Outer Filament
+const charcoalCurve = new TorusKnotCurve(3, 5, 1.72, 0.58, 1.15);
+const charcoalStrand = new THREE.Mesh(
+  new THREE.TubeGeometry(charcoalCurve, 260, 0.055, 12, true),
+  matCharcoal
+);
+charcoalStrand.castShadow = true;
+sculptureGroup.add(charcoalStrand);
+
+// Invisible soft shadow receiver floor under the hovering ribbon
+const shadowFloor = new THREE.Mesh(
+  new THREE.PlaneGeometry(14, 14),
+  new THREE.ShadowMaterial({ color: 0x172321, opacity: 0.14 })
+);
+shadowFloor.rotation.x = -Math.PI / 2;
+shadowFloor.position.y = -2.65;
+shadowFloor.receiveShadow = true;
+sculptureGroup.add(shadowFloor);
+
+// References kept for scroll choreography
+const layer1 = railAMesh;
+const layer2 = ribbonMesh;
+const layer3 = charcoalStrand;
+const goldRing = innerRailMesh;
+const nodeMeshes = [];
 
 // ======================================================
 // INTERACTIVE 3D CONTRIBUTION SKYLINE (REAL IMRUP9 DATA)
@@ -423,27 +498,19 @@ function animate() {
   scene.background.lerp(targetBg, 0.09);
   scene.fog.color.copy(scene.background);
 
-  // Position Hero Sculpture vs 3D Contribution Skyline based on scroll
-  sculptureGroup.position.y = lerp(-0.35, 11.5, clamp((contribWeight - 0.1) * 1.4, 0, 1));
-  sculptureGroup.position.x = lerp(2.4, -2.6, clamp(scrollProgress * 2.1, 0, 1));
+  // Position & sculpturally rotate the 3D Torus-Knot Ribbon on scroll
+  sculptureGroup.position.y =
+    lerp(0.15, 11.5, clamp((contribWeight - 0.1) * 1.4, 0, 1)) +
+    (isPaused ? 0 : Math.sin(t * 0.75) * 0.14);
+  sculptureGroup.position.x = lerp(2.35, -2.55, clamp(scrollProgress * 2.1, 0, 1));
   sculptureGroup.rotation.y =
-    scrollProgress * Math.PI * 1.15 + pointer.x * 0.22 + (isPaused ? 0 : Math.sin(t * 0.28) * 0.06);
-  sculptureGroup.rotation.x = pointer.y * 0.08;
+    scrollProgress * Math.PI * 1.4 + pointer.x * 0.28 + (isPaused ? 0 : t * 0.14);
+  sculptureGroup.rotation.x =
+    pointer.y * 0.14 + Math.sin(scrollProgress * Math.PI) * 0.25 + (isPaused ? 0 : Math.sin(t * 0.45) * 0.06);
 
-  // Unfold architectural slabs physically as you scroll through Hero -> About -> Skills
-  const explode = clamp(scrollProgress * 3.0, 0, 1.15);
-  layer1.position.y = -0.9 - explode * 0.45 + (isPaused ? 0 : Math.sin(t * 0.9) * 0.05);
-  layer2.position.y = 0.05 + explode * 0.25 + (isPaused ? 0 : Math.sin(t * 0.9 + 0.8) * 0.08);
-  layer3.position.y = 1.85 + explode * 0.78 + (isPaused ? 0 : Math.sin(t * 0.9 + 1.6) * 0.11);
-  goldRing.rotation.z = isPaused ? 0.2 : t * 0.22;
-
-  nodeMeshes.forEach(({ mesh, angle, baseY }, i) => {
-    const r = 2.65 + explode * 0.55;
-    mesh.position.x = Math.cos(angle + (isPaused ? 0 : t * 0.12)) * r;
-    mesh.position.z = Math.sin(angle + (isPaused ? 0 : t * 0.12)) * r;
-    mesh.position.y = baseY + (isPaused ? 0 : Math.sin(t * 1.1 + i) * 0.12);
-    mesh.rotation.y = isPaused ? 0 : t * 0.6;
-  });
+  // Subtle counter-rotation of the interwoven charcoal strand & gold inner rail
+  layer3.rotation.z = isPaused ? 0 : -t * 0.11;
+  goldRing.rotation.z = isPaused ? 0 : t * 0.05;
 
   // Shift key light subtly with pointer so specular gold highlights move physically
   keyLight.position.x = lerp(keyLight.position.x, 7 + pointer.x * 4.5, 0.06);

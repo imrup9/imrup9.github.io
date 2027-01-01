@@ -3,12 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rupam Maity — AI &amp; Machine Learning Engineer | Interactive 3D Portfolio</title>
+    <title>Rupam Maity — AI/ML &amp; Software Developer</title>
     <meta
       name="description"
-      content="Interactive 3D architectural portfolio of Rupam Maity (@imrup9) — AI & Machine Learning Engineer and Software Developer from Kolkata, India."
+      content="Interactive 3D architectural portfolio of Rupam Maity (@imrup9) — IT student focused on AI, Machine Learning, Data Science, and Software Development from Kolkata, India."
     />
     <meta name="theme-color" content="#101816" />
+    <meta property="og:title" content="Rupam Maity — AI/ML & Software Developer" />
+    <meta
+      property="og:description"
+      content="Explore machine learning projects, Pulse AI Assistant, and an interactive 3D GitHub contribution skyline."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://imrup9.github.io/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -19,13 +26,14 @@
     <script type="importmap">
       {
         "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
         }
       }
     </script>
   </head>
   <body>
+    <a class="skip-link visually-hidden" href="#hero-title">Skip to main content</a>
+
     <!-- Fixed Interactive 3D WebGL Canvas -->
     <canvas id="scene-canvas" aria-hidden="true"></canvas>
 
@@ -34,172 +42,492 @@
       <div class="scroll-progress-bar" id="progress-bar"></div>
     </div>
 
-    <!-- Minimal Fixed Top Nav -->
+    <!-- Minimal Architectural Header with Responsive Popover Nav -->
     <header class="site-header" id="site-header">
-      <a class="brand" href="#hero" aria-label="Rupam Maity home">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">RUPAM MAITY</span>
-      </a>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#contributions">3D Graph</a>
-        <a href="#projects">Projects</a>
-        <a href="#connect">Connect</a>
-      </nav>
-      <div class="header-actions">
-        <button type="button" class="motion-toggle" id="motion-toggle">
-          Pause 3D
-        </button>
-        <a class="header-cta" href="https://github.com/imrup9" target="_blank" rel="noreferrer">
-          GitHub ↗
+      <div class="header-inner">
+        <a class="brand" href="#hero" aria-label="Rupam Maity — Back to top">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">RUPAM MAITY</span>
         </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contributions">3D Activity</a></li>
+            <li><a href="#connect">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="motion-toggle" id="motion-toggle">
+            Pause 3D
+          </button>
+          <a class="header-cta" href="https://github.com/imrup9" target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+        </div>
       </div>
     </header>
 
-    <!-- Tooltip for 3D Contribution Raycast -->
+    <!-- Tooltip for 3D Contribution Hover / Tap -->
     <div id="contrib-tooltip" class="contrib-tooltip" role="status" aria-live="polite" hidden>
       <span class="tooltip-date" id="tooltip-date"></span>
       <span class="tooltip-count" id="tooltip-count"></span>
     </div>
 
-    <main>
+    <main id="main-content">
       <!-- SECTION 01 — HERO -->
       <section id="hero" class="band hero-band" data-scene="hero">
         <div class="container hero-grid">
           <div class="hero-copy">
             <div class="eyebrow-pill">
               <span class="status-dot" aria-hidden="true"></span>
-              <span>Available to collaborate · Kolkata, India</span>
+              <span>Open to collaborate · Kolkata, India</span>
             </div>
-            <h1>Rupam Maity</h1>
+            <h1 id="hero-title" tabindex="-1">Rupam Maity</h1>
             <div class="gold-rule" aria-hidden="true"></div>
-            <p class="hero-role">AI &amp; Machine Learning Engineer · Software Developer</p>
+            <p class="hero-role">IT Student · AI/ML &amp; Software Developer</p>
             <p class="hero-intro">
-              Building intelligent solutions through machine learning, data science, and architectural
-              software engineering. Scroll to move through the 3D scene.
+              Building practical machine learning pipelines, data science notebooks, and clean
+              software interfaces — from exploratory analysis and ensemble modeling to interactive
+              AI applications.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#projects">Explore Projects</a>
-              <a class="btn btn-secondary" href="#contributions">View 3D Activity</a>
+              <a class="btn btn-primary" href="#projects">View Projects</a>
+              <a class="btn btn-secondary" href="https://github.com/imrup9" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="btn btn-tertiary" href="#connect">Contact</a>
             </div>
-            <div class="hero-links">
-              <a href="https://github.com/imrup9" target="_blank" rel="noreferrer">GitHub ↗</a>
-              <a href="https://www.linkedin.com/in/rupam-maity9" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <div class="hero-meta-row">
+              <a href="https://www.linkedin.com/in/rupam-maity9" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <span class="meta-sep" aria-hidden="true">·</span>
               <a href="mailto:imrup9@gmail.com">imrup9@gmail.com</a>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <a href="#contributions">3D Commit Skyline ↓</a>
             </div>
           </div>
-          <div class="hero-stage-spacer" aria-hidden="true">
+
+          <div class="hero-stage-spacer">
+            <div class="webgl-hero-fallback" id="hero-fallback" hidden>
+              <div class="fallback-ring ring-a" aria-hidden="true"></div>
+              <div class="fallback-ring ring-b" aria-hidden="true"></div>
+              <span class="mono-label">Interactive 3D unavailable</span>
+              <p class="fallback-note">Showing architectural static fallback.</p>
+            </div>
             <div class="stage-caption">
-              <span class="mono-label">01 / SCROLL-LINKED 3D SCENE</span>
-              <span class="mono-hint">Move cursor to shift lighting · Scroll to unfold layers</span>
+              <span class="mono-label">01 / Three.js Neural Ribbon</span>
+              <span class="mono-hint">Move pointer to shift lighting · Scroll to explore</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 02 — ABOUT ME -->
+      <!-- SECTION 02 — PROJECTS (PRIORITIZED SHOWCASE) -->
+      <section id="projects" class="band projects-band" data-scene="projects">
+        <div class="container">
+          <div class="section-bar">
+            <div>
+              <span class="mono-label">02 / Selected Work</span>
+              <h2>Featured Projects</h2>
+            </div>
+            <span class="mono-hint">Verified public repositories · github.com/imrup9</span>
+          </div>
+
+          <div class="projects-grid">
+            <!-- 01. Pulse AI Assistant (Real Screenshot + Live Demo) -->
+            <article class="project-card project-card-lead tilt-card">
+              <div class="project-media">
+                <img
+                  src="./assets/pulse-ai.webp"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                  alt="Screenshot of the live Pulse AI Assistant interface showing Gemini model selector, conversation sidebar, and multimodal prompt input."
+                />
+                <span class="media-badge">Live Screenshot</span>
+              </div>
+              <div class="project-body">
+                <div class="project-top">
+                  <span class="project-index">01 · Full-Stack AI</span>
+                  <span class="project-live-pill">Live App</span>
+                </div>
+                <h3>Pulse AI Assistant</h3>
+                <p>
+                  Full-stack AI assistant built with Python FastAPI and the official
+                  <code>google-genai</code> SDK featuring real-time SSE streaming, multimodal image
+                  input, voice dictation, model switching, and LocalStorage chat history.
+                </p>
+                <ul class="tech-tags" aria-label="Pulse AI technologies">
+                  <li>Python</li>
+                  <li>FastAPI</li>
+                  <li>Google GenAI</li>
+                  <li>JavaScript</li>
+                  <li>HTML / CSS</li>
+                </ul>
+                <div class="project-links">
+                  <a class="link-primary" href="https://pulse-ai-6vmz.onrender.com" target="_blank" rel="noopener noreferrer">
+                    Live Demo <span class="visually-hidden">for Pulse AI Assistant</span> ↗
+                  </a>
+                  <a href="https://github.com/imrup9/pulse-ai" target="_blank" rel="noopener noreferrer">
+                    Repository <span class="visually-hidden">for Pulse AI Assistant</span> ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02. Dimensionality Reduction -->
+            <article class="project-card tilt-card">
+              <div class="project-media">
+                <img
+                  src="./assets/preview-dimensionality.svg"
+                  width="640"
+                  height="360"
+                  alt="Conceptual scatter plot illustrating PCA, t-SNE, and UMAP cluster projections."
+                />
+              </div>
+              <div class="project-body">
+                <div class="project-top">
+                  <span class="project-index">02 · Manifold Learning</span>
+                  <span class="project-live-pill subtle">Streamlit</span>
+                </div>
+                <h3>Dimensionality Reduction</h3>
+                <p>
+                  Academic profile discovery using linear (PCA) and non-linear (t-SNE, UMAP)
+                  manifold decomposition, paired with an interactive Streamlit dashboard featuring
+                  radar fingerprints and an intervention simulator.
+                </p>
+                <ul class="tech-tags" aria-label="Dimensionality Reduction technologies">
+                  <li>Python</li>
+                  <li>Jupyter</li>
+                  <li>Scikit-learn</li>
+                  <li>Streamlit</li>
+                </ul>
+                <div class="project-links">
+                  <a class="link-primary" href="https://dimensionality-reduction-jbrr9.streamlit.app/" target="_blank" rel="noopener noreferrer">
+                    Live Demo <span class="visually-hidden">for Dimensionality Reduction</span> ↗
+                  </a>
+                  <a href="https://github.com/imrup9/Dimensionality-Reduction" target="_blank" rel="noopener noreferrer">
+                    Repository <span class="visually-hidden">for Dimensionality Reduction</span> ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03. CNN-Based Image Classification -->
+            <article class="project-card tilt-card">
+              <div class="project-media">
+                <img
+                  src="./assets/preview-cnn.svg"
+                  width="640"
+                  height="360"
+                  alt="Conceptual diagram of a CNN pipeline from 32x32x3 input through Conv2D, MaxPool, Dense, and 10-class output."
+                />
+              </div>
+              <div class="project-body">
+                <div class="project-top">
+                  <span class="project-index">03 · Deep Learning</span>
+                </div>
+                <h3>CNN-Based Image Classification</h3>
+                <p>
+                  End-to-end CIFAR-10 deep learning pipeline demonstrating Convolutional Neural
+                  Network optimization, hyperparameter tuning with KerasTuner, and data
+                  augmentation.
+                </p>
+                <ul class="tech-tags" aria-label="CNN-Based Image Classification technologies">
+                  <li>Python</li>
+                  <li>Jupyter</li>
+                  <li>TensorFlow</li>
+                  <li>KerasTuner</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/imrup9/CNN-Based-Image-classification" target="_blank" rel="noopener noreferrer">
+                    Repository <span class="visually-hidden">for CNN-Based Image Classification</span> ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04. Customer Churn Analysis -->
+            <article class="project-card tilt-card">
+              <div class="project-media">
+                <img
+                  src="./assets/preview-churn.svg"
+                  width="640"
+                  height="360"
+                  alt="Conceptual sigmoid curve and list of benchmarked classification models for customer churn."
+                />
+              </div>
+              <div class="project-body">
+                <div class="project-top">
+                  <span class="project-index">04 · Classification</span>
+                </div>
+                <h3>Customer Churn Analysis</h3>
+                <p>
+                  Leak-free binary classification pipeline analyzing telecom churn with Logistic
+                  Regression odds ratios, decision threshold tuning, and comparisons against
+                  Decision Tree, Random Forest, and Gradient Boosting.
+                </p>
+                <ul class="tech-tags" aria-label="Customer Churn Analysis technologies">
+                  <li>Python</li>
+                  <li>Jupyter</li>
+                  <li>Scikit-learn</li>
+                  <li>Pandas</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/imrup9/customer-churn-analysis-logistic-regression" target="_blank" rel="noopener noreferrer">
+                    Repository <span class="visually-hidden">for Customer Churn Analysis</span> ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 05. Used Car Price Prediction -->
+            <article class="project-card tilt-card">
+              <div class="project-media">
+                <img
+                  src="./assets/preview-used-car.svg"
+                  width="640"
+                  height="360"
+                  alt="Conceptual Stacking Regressor diagram feeding Random Forest, Gradient Boosting, and XGBoost into a meta-learner."
+                />
+              </div>
+              <div class="project-body">
+                <div class="project-top">
+                  <span class="project-index">05 · Stacking Ensemble</span>
+                </div>
+                <h3>Used Car Price Prediction</h3>
+                <p>
+                  Stacking Regressor ensemble predicting used-car selling prices from
+                  <code>cardekho_imputated.csv</code> (15,411 rows, 13 columns) with Random Forest,
+                  Gradient Boosting, and XGBoost tuned via GridSearchCV.
+                </p>
+                <ul class="tech-tags" aria-label="Used Car Price Prediction technologies">
+                  <li>Python</li>
+                  <li>Jupyter</li>
+                  <li>XGBoost</li>
+                  <li>Scikit-learn</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/imrup9/Used-Car-Price-Prediction-using-Stacking-regressor" target="_blank" rel="noopener noreferrer">
+                    Repository <span class="visually-hidden">for Used Car Price Prediction</span> ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 06. House Price Prediction -->
+            <article class="project-card tilt-card">
+              <div class="project-media">
+                <img
+                  src="./assets/preview-house-price.svg"
+                  width="640"
+                  height="360"
+                  alt="Conceptual regression scatter visual for the House Price Prediction Voting Regressor."
+                />
+              </div>
+              <div class="project-body">
+                <div class="project-top">
+                  <span class="project-index">06 · Voting Regressor</span>
+                </div>
+                <h3>House Price Prediction</h3>
+                <p>
+                  Supervised regression system comparing Random Forest, Gradient Boosting, and
+                  XGBoost against a combined ensemble Voting Regressor for residential property
+                  valuation.
+                </p>
+                <ul class="tech-tags" aria-label="House Price Prediction technologies">
+                  <li>Python</li>
+                  <li>Jupyter</li>
+                  <li>XGBoost</li>
+                  <li>Scikit-learn</li>
+                </ul>
+                <div class="project-links">
+                  <a href="https://github.com/imrup9/house-price-prediction-voting-regressor" target="_blank" rel="noopener noreferrer">
+                    Repository <span class="visually-hidden">for House Price Prediction</span> ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="projects-footer">
+            <a class="btn btn-secondary" href="https://github.com/imrup9?tab=repositories" target="_blank" rel="noopener noreferrer">
+              Browse all 27 public repositories ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03 — ABOUT ME -->
       <section id="about" class="band about-band" data-scene="about">
         <div class="container split-layout">
           <div class="section-heading">
-            <span class="mono-label">02 / About Me</span>
-            <h2>Engineering intelligence with clarity and depth.</h2>
+            <span class="mono-label">03 / About Me</span>
+            <h2>From raw datasets to usable software.</h2>
             <div class="gold-rule" aria-hidden="true"></div>
             <p class="lead">
-              I'm <strong>Rupam Maity</strong>, an IT student and developer based in
-              <strong>Kolkata, India</strong>, focused on turning raw datasets and exploratory
-              analysis into tuned, reproducible models and usable software.
+              I'm <strong>Rupam Maity</strong>, an IT student from
+              <strong>Kolkata, India</strong>. I enjoy working across the full ML lifecycle —
+              auditing data quality, building leak-free preprocessing pipelines, comparing model
+              families honestly, and wrapping useful tools in clean web interfaces.
             </p>
+            <dl class="profile-facts">
+              <div>
+                <dt>Base</dt>
+                <dd>Kolkata, India</dd>
+              </div>
+              <div>
+                <dt>GitHub</dt>
+                <dd>@imrup9</dd>
+              </div>
+              <div>
+                <dt>Public Repos</dt>
+                <dd>27 repositories</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>AI / ML &amp; Software Dev</dd>
+              </div>
+            </dl>
           </div>
+
           <div class="domain-grid">
             <article class="card tilt-card">
               <span class="card-num">01</span>
-              <h3>Artificial Intelligence</h3>
-              <p>Applied AI workflows, streaming LLM assistants, and model-driven tooling.</p>
+              <h3>Machine Learning</h3>
+              <p>Supervised regression, binary classification, unsupervised clustering, and ensemble pipelines.</p>
             </article>
             <article class="card tilt-card">
               <span class="card-num">02</span>
-              <h3>Machine Learning</h3>
-              <p>Supervised and unsupervised ensembles built with leak-free pipelines.</p>
+              <h3>Data Science</h3>
+              <p>Exploratory analysis, dimensionality reduction (PCA, t-SNE, UMAP), and interpretable models.</p>
             </article>
             <article class="card tilt-card">
               <span class="card-num">03</span>
               <h3>Deep Learning</h3>
-              <p>Convolutional Neural Networks (CNNs), KerasTuner optimization, and augmentation.</p>
+              <p>CNN architectures in TensorFlow/Keras with augmentation and KerasTuner optimization.</p>
             </article>
             <article class="card tilt-card">
               <span class="card-num">04</span>
-              <h3>Data Science</h3>
-              <p>EDA, PCA / t-SNE / UMAP manifold learning, and statistical interpretation.</p>
-            </article>
-            <article class="card card-dark tilt-card span-2">
-              <span class="card-num gold">05</span>
-              <div>
-                <h3>Full-Stack Development</h3>
-                <p>Clean Python FastAPI backends and interactive web interfaces for ML systems.</p>
-              </div>
+              <h3>Software Development</h3>
+              <p>FastAPI streaming backends, clean HTML/CSS/JavaScript UIs, and reproducible notebooks.</p>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 03 — TECHNICAL SKILLS -->
+      <!-- SECTION 04 — TECHNICAL SKILLS (USING VS LEARNING) -->
       <section id="skills" class="band skills-band" data-scene="skills">
         <div class="container">
           <div class="section-bar">
-            <span class="mono-label">03 / Technical Skills</span>
-            <span class="mono-hint">Core stack across systems, web, and ML</span>
+            <div>
+              <span class="mono-label">04 / Technical Skills</span>
+              <h2>Stack &amp; Active Learning</h2>
+            </div>
+            <span class="mono-hint">Separated clearly: technologies used vs. currently learning</span>
           </div>
-          <div class="skills-grid">
-            <article class="pillar-card tilt-card">
+
+          <div class="skills-split">
+            <article class="pillar-card pillar-using tilt-card">
               <div class="pillar-accent emerald" aria-hidden="true"></div>
-              <span class="card-num">STACK 01</span>
-              <h3>Programming</h3>
-              <ul class="chip-list">
-                <li>Python</li>
-                <li>Java</li>
-                <li>C</li>
-                <li>C++</li>
-              </ul>
+              <span class="card-num">IN ACTIVE USE</span>
+              <h3>Technologies I Use</h3>
+              <div class="skill-group">
+                <h4>Programming</h4>
+                <ul class="chip-list">
+                  <li>Python</li>
+                  <li>JavaScript</li>
+                  <li>C++</li>
+                  <li>C</li>
+                  <li>Java</li>
+                </ul>
+              </div>
+              <div class="skill-group">
+                <h4>Machine Learning &amp; Data</h4>
+                <ul class="chip-list">
+                  <li>Scikit-learn</li>
+                  <li>NumPy</li>
+                  <li>Pandas</li>
+                  <li>Matplotlib</li>
+                  <li>XGBoost</li>
+                  <li>TensorFlow / Keras</li>
+                </ul>
+              </div>
+              <div class="skill-group">
+                <h4>Web &amp; Developer Tools</h4>
+                <ul class="chip-list">
+                  <li>HTML5</li>
+                  <li>CSS3</li>
+                  <li>FastAPI</li>
+                  <li>Jupyter Notebook</li>
+                  <li>Git &amp; GitHub</li>
+                  <li>Streamlit</li>
+                </ul>
+              </div>
             </article>
-            <article class="pillar-card pillar-secondary tilt-card">
+
+            <article class="pillar-card pillar-learning tilt-card">
               <div class="pillar-accent gold" aria-hidden="true"></div>
-              <span class="card-num">STACK 02</span>
-              <h3>Web Development</h3>
-              <ul class="chip-list">
-                <li>HTML5</li>
-                <li>CSS3</li>
-                <li>JavaScript</li>
-              </ul>
-            </article>
-            <article class="pillar-card pillar-dark tilt-card">
-              <div class="pillar-accent gold" aria-hidden="true"></div>
-              <span class="card-num gold">STACK 03</span>
-              <h3>Machine Learning</h3>
-              <ul class="chip-list dark">
-                <li>Scikit-learn</li>
-                <li>NumPy</li>
-                <li>Pandas</li>
-                <li>Matplotlib</li>
+              <span class="card-num gold">ACTIVELY EXPLORING</span>
+              <h3>Currently Learning</h3>
+              <p class="pillar-note">
+                Areas I am actively studying through hands-on experiments and coursework — kept
+                distinct from tools I rely on daily.
+              </p>
+              <ul class="learning-list">
+                <li>
+                  <span class="learning-title">Core ML from Scratch</span>
+                  <span class="learning-desc">Implementing foundational algorithms via <a href="https://github.com/imrup9/TensorTonic-Solutions" target="_blank" rel="noopener noreferrer">TensorTonic-Solutions</a></span>
+                </li>
+                <li>
+                  <span class="learning-title">Deep Learning &amp; Neural Networks</span>
+                  <span class="learning-desc">Deeper study of CNN tuning, regularization, and representation learning</span>
+                </li>
+                <li>
+                  <span class="learning-title">Statistical Visualization</span>
+                  <span class="learning-desc">Seaborn and clearer visual storytelling for exploratory data analysis</span>
+                </li>
+                <li>
+                  <span class="learning-title">Interactive 3D Web Engineering</span>
+                  <span class="learning-desc">Three.js geometry, lighting, instanced rendering, and performance tuning</span>
+                </li>
               </ul>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 04 — DARK INTERACTIVE 3D CONTRIBUTION SKYLINE -->
+      <!-- SECTION 05 — INTERACTIVE 3D CONTRIBUTION SKYLINE -->
       <section id="contributions" class="band dark-band" data-scene="contrib">
         <div class="container contrib-layout">
           <div class="contrib-header">
             <div>
-              <span class="mono-label light">04 / Interactive 3D Contribution Topology</span>
-              <h2>A year of commits in real 3D.</h2>
+              <span class="mono-label light">05 / Contribution Topology</span>
+              <h2>A year of commits in 3D.</h2>
               <p class="dark-lead">
-                Generated directly from <code>@imrup9</code>'s live GitHub contribution calendar
-                (<strong id="total-contrib-count">154</strong> contributions across 53 weeks).
-                Drag horizontally over the skyline to inspect any angle, or hover any column for
-                exact commit data.
+                Powered by <code>@imrup9</code>'s GitHub contribution calendar
+                (<strong id="total-contrib-count">—</strong> contributions across
+                <span id="total-weeks-count">53</span> weeks). Drag horizontally, swipe on mobile,
+                or use Left/Right arrow keys to rotate the skyline.
               </p>
+              <p class="contrib-status" id="contrib-status" role="status" aria-live="polite"></p>
             </div>
             <div class="contrib-controls">
               <div class="legend" aria-label="Contribution intensity legend">
@@ -216,129 +544,43 @@
               </button>
             </div>
           </div>
-          <!-- Open transparent window letting the interactive 3D WebGL skyline shine through -->
-          <div class="contrib-stage" id="contrib-stage" tabindex="0" aria-label="Interactive 3D GitHub contribution skyline. Drag to rotate.">
-            <span class="stage-drag-hint">↔ Drag to orbit 3D skyline · Hover bars for counts</span>
+
+          <div
+            class="contrib-stage"
+            id="contrib-stage"
+            tabindex="0"
+            role="application"
+            aria-label="Interactive 3D GitHub contribution skyline. Drag horizontally or use Left and Right arrow keys to orbit. Press Home or R to reset."
+          >
+            <!-- Static accessible HTML heatmap shown automatically if WebGL is unavailable -->
+            <div class="contrib-fallback" id="contrib-fallback" hidden></div>
+
+            <div class="stage-bar">
+              <span class="stage-readout" id="contrib-readout" aria-live="polite">
+                Hover or tap any column for exact count
+              </span>
+              <span class="stage-drag-hint">↔ Drag / ← → to orbit</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 05 — FEATURED PROJECTS -->
-      <section id="projects" class="band projects-band" data-scene="projects">
-        <div class="container">
-          <div class="section-bar">
-            <span class="mono-label">05 / Featured Projects</span>
-            <span class="mono-hint">Verified public repositories from github.com/imrup9</span>
-          </div>
-          <div class="projects-grid">
-            <article class="project-card tilt-card">
-              <div class="project-top">
-                <span class="project-tag">Manifold Learning</span>
-                <span class="project-lang">Jupyter · Python</span>
-              </div>
-              <h3>Dimensionality Reduction</h3>
-              <p>
-                Linear (PCA) and non-linear (t-SNE / UMAP) manifold decomposition uncovering latent
-                student aptitude archetypes with an interactive dashboard.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/imrup9/Dimensionality-Reduction" target="_blank" rel="noreferrer">Repository ↗</a>
-                <a class="live-link" href="https://dimensionality-reduction-jbrr9.streamlit.app/" target="_blank" rel="noreferrer">Live Demo ↗</a>
-              </div>
-            </article>
-
-            <article class="project-card tilt-card">
-              <div class="project-top">
-                <span class="project-tag">Deep Learning</span>
-                <span class="project-lang">TensorFlow · Keras</span>
-              </div>
-              <h3>CNN-Based Image Classification</h3>
-              <p>
-                End-to-end CIFAR-10 deep learning pipeline featuring hyperparameter tuning with
-                KerasTuner and systematic data augmentation.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/imrup9/CNN-Based-Image-classification" target="_blank" rel="noreferrer">Repository ↗</a>
-              </div>
-            </article>
-
-            <article class="project-card tilt-card">
-              <div class="project-top">
-                <span class="project-tag">Classification</span>
-                <span class="project-lang">Jupyter · Python</span>
-              </div>
-              <h3>Customer Churn Analysis</h3>
-              <p>
-                Leak-free binary classification pipeline analyzing telecom churn with Logistic
-                Regression odds ratios, threshold tuning, and tree-based benchmarks.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/imrup9/customer-churn-analysis-logistic-regression" target="_blank" rel="noreferrer">Repository ↗</a>
-              </div>
-            </article>
-
-            <article class="project-card tilt-card">
-              <div class="project-top">
-                <span class="project-tag">Ensemble Regression</span>
-                <span class="project-lang">XGBoost · Sklearn</span>
-              </div>
-              <h3>House Price Prediction</h3>
-              <p>
-                Supervised Voting Regressor ensemble combining Random Forest, Gradient Boosting,
-                and XGBoost for residential property valuation.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/imrup9/house-price-prediction-voting-regressor" target="_blank" rel="noreferrer">Repository ↗</a>
-              </div>
-            </article>
-
-            <article class="project-card tilt-card">
-              <div class="project-top">
-                <span class="project-tag">Stacking Ensemble</span>
-                <span class="project-lang">Jupyter · Python</span>
-              </div>
-              <h3>Used Car Price Prediction</h3>
-              <p>
-                Advanced Stacking Regressor ensemble trained on 15,411 vehicle records combining
-                Random Forest, Gradient Boosting, and XGBoost base learners.
-              </p>
-              <div class="project-links">
-                <a href="https://github.com/imrup9/Used-Car-Price-Prediction-using-Stacking-regressor" target="_blank" rel="noreferrer">Repository ↗</a>
-              </div>
-            </article>
-
-            <article class="project-card project-card-featured tilt-card">
-              <div class="project-top">
-                <span class="project-tag gold-tag">Full-Stack AI</span>
-                <span class="project-lang light-lang">FastAPI · JS</span>
-              </div>
-              <h3>Pulse AI Assistant</h3>
-              <p>
-                Full-stack AI assistant built with Python FastAPI and the official
-                <code>google-genai</code> SDK featuring SSE streaming, multimodal image input, and
-                voice dictation.
-              </p>
-              <div class="project-links">
-                <a class="light-link" href="https://github.com/imrup9/pulse-ai" target="_blank" rel="noreferrer">Repository ↗</a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 06 — CONNECT / FOOTER -->
+      <!-- SECTION 06 — CONTACT & FOOTER -->
       <footer id="connect" class="band footer-band" data-scene="footer">
         <div class="container footer-inner">
           <div class="gold-rule centered" aria-hidden="true"></div>
-          <span class="mono-label light">06 / Connect With Me</span>
-          <h2>Let's build something intelligent.</h2>
-          <p class="footer-sub">Kolkata, India · AI/ML &amp; Software Engineering</p>
+          <span class="mono-label light">06 / Contact</span>
+          <h2>Let's build something thoughtful.</h2>
+          <p class="footer-sub">
+            Open to collaborating on machine learning, data science, and practical software
+            engineering projects. Based in Kolkata, India.
+          </p>
           <div class="footer-links">
-            <a class="btn btn-footer-primary" href="https://github.com/imrup9" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a class="btn btn-dark-outline" href="https://www.linkedin.com/in/rupam-maity9" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a class="btn btn-dark-outline" href="mailto:imrup9@gmail.com">Email ↗</a>
+            <a class="btn btn-primary" href="mailto:imrup9@gmail.com">Email imrup9@gmail.com</a>
+            <a class="btn btn-dark-outline" href="https://github.com/imrup9" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="btn btn-dark-outline" href="https://www.linkedin.com/in/rupam-maity9" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           </div>
-          <p class="footer-meta">© 2026 Rupam Maity (@imrup9) · Built with Three.js WebGL</p>
+          <p class="footer-meta">© 2027 Rupam Maity (@imrup9) · Hand-crafted with Three.js, HTML &amp; CSS</p>
         </div>
       </footer>
     </main>

@@ -1,0 +1,26 @@
+<svg width="640" height="360" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="House Price Prediction voting regressor fit illustration">
+  <defs>
+    <pattern id="g-hp" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E2D29" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#101816"/>
+  <rect width="640" height="360" fill="url(#g-hp)"/>
+  <text x="28" y="34" fill="#C9A16B" font-family="monospace" font-size="11" letter-spacing="1.6">VOTING REGRESSOR · RF + GBR + XGB</text>
+  <line x1="72" y1="274" x2="574" y2="274" stroke="#315C4C" stroke-width="1.4"/>
+  <line x1="72" y1="74" x2="72" y2="274" stroke="#315C4C" stroke-width="1.4"/>
+  <line x1="92" y1="258" x2="554" y2="96" stroke="#78A893" stroke-width="2.6"/>
+  <line x1="92" y1="242" x2="554" y2="80" stroke="#C9A16B" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+  <line x1="92" y1="274" x2="554" y2="112" stroke="#C9A16B" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+  <g fill="#F4F1EA">
+    <circle cx="132" cy="238" r="4.5"/><circle cx="184" cy="226" r="4"/><circle cx="236" cy="198" r="5"/>
+    <circle cx="290" cy="190" r="4"/><circle cx="342" cy="172" r="5"/><circle cx="398" cy="158" r="4.5"/>
+    <circle cx="446" cy="134" r="4.5"/><circle cx="496" cy="120" r="5"/><circle cx="536" cy="100" r="4.5"/>
+  </g>
+  <g fill="#C9A16B">
+    <circle cx="158" cy="244" r="3.5"/><circle cx="264" cy="212" r="3.5"/><circle cx="368" cy="154" r="3.5"/><circle cx="472" cy="140" r="3.5"/>
+  </g>
+  <text x="572" y="296" text-anchor="end" fill="#9EB0A8" font-family="monospace" font-size="11">Actual</text>
+  <text x="82" y="88" fill="#9EB0A8" font-family="monospace" font-size="11">Predicted ŷ</text>
+  <text x="320" y="328" text-anchor="middle" fill="#9EB0A8" font-family="monospace" font-size="10.5" letter-spacing="1.2">CONCEPTUAL REGRESSION VISUAL</text>
+</svg>
